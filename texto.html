@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Master</title>
+    <link rel="stylesheet" href="sty.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🛍️ Estilo Master</h1>
+
+    <nav>
+        <button id="btn-toggle-tema">🌙</button>
+
+        <div class="user-info">
+            <span id="usuario-logado"></span>
+            <button id="btn-sair" style="display:none;">Sair</button>
+
+            <button id="abrir-carrinho" class="carrinho-btn">
+                🛒 Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Seção de Produtos -->
+    <section class="secao-produtos">
+        <h2 class="titulo-secao">Produtos Disponíveis</h2>
+        <div id="produtos" class="grade-produtos">
+            <!-- Produtos carregados via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Modal Carrinho -->
+    <div id="modal-carrinho" class="carrinho-modal">
+        <div class="carrinho-box">
+            <h2 class="titulo-carrinho">🛒 Seu Carrinho</h2>
+
+            <ul id="lista-carrinho" class="carrinho-itens"></ul>
+
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <strong>R$ <span id="total-carrinho">0,00</span></strong>
+            </div>
+
+            <button id="btn-finalizar" class="btn-finalizar">Finalizar Compra</button>
+            <button id="fechar-carrinho" class="btn-fechar">Voltar</button>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+   <!-- MODAL DE SUCESSO -->
+<div id="modal-sucesso" class="modal">
+    <div class="modal-content success-box">
+        <span id="fechar-sucesso" class="fechar">&times;</span>
+
+        <div class="success-icon">✔</div>
+
+        <h2>Compra Finalizada!</h2>
+
+        <p id="msg-sucesso"></p>
+
+        <p class="pedido-numero">Pedido nº <span id="pedido-id"></span></p>
+
+        <button id="btn-voltar-loja" class="finalizar-btn">Voltar para a Loja</button>
+    </div>
+</div>
+
+    <!-- Modal Sucesso -->
+    <div id="modal-sucesso" class="modal">
+        <div class="modal-content success-box">
+            <span id="fechar-sucesso" class="fechar">&times;</span>
+
+            <div class="success-icon">✔</div>
+
+            <h2>Compra Finalizada!</h2>
+            <p id="msg-sucesso"></p>
+            <p class="pedido-numero">Pedido nº <span id="pedido-id"></span></p>
+
+            <button id="btn-voltar-loja" class="finalizar-btn">Voltar para a Loja</button>
+        </div>
+    </div>
+
+    <!-- Painel Admin -->
+    <section id="painel-admin" class="painel-admin" style="display:none;">
+        <h2>🧰 Painel Administrativo</h2>
+
+        <div class="form-admin">
+            <input type="text" id="produto-nome" placeholder="Nome do produto">
+            <input type="number" id="produto-preco" placeholder="Preço (R$)" step="0.01">
+            <input type="text" id="produto-img" placeholder="URL da imagem">
+
+            <button id="btn-adicionar-produto">Adicionar Produto</button>
+        </div>
+
+        <ul id="lista-admin-produtos"></ul>
+    </section>
+
+</main>
+
+<!-- Alerta -->
+<div id="alerta" class="alerta"></div>
+
+<script src="fun.js"></script>
+
+</body>
+</html>

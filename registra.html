@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="dslogin.css">
+</head>
+
+<body>
+
+<main>
+    <section id="auth" class="auth">
+
+        <h2>Área do Usuário</h2>
+
+        <!-- LOGIN -->
+        <div id="login-section">
+            <h3>Entrar</h3>
+
+            <input type="text" id="login-email" placeholder="Email">
+            <input type="password" id="login-senha" placeholder="Senha">
+
+            <button id="btn-login">Entrar</button>
+
+            <p>
+                Ainda não tem conta?
+                <a href="#" id="link-cadastro">Cadastre-se</a>
+            </p>
+        </div>
+
+        <!-- CADASTRO -->
+        <div id="cadastro-section" style="display:none;">
+            <h3>Criar Conta</h3>
+
+            <input type="text" id="cadastro-nome" placeholder="Nome completo">
+            <input type="text" id="cadastro-email" placeholder="Email">
+            <input type="password" id="cadastro-senha" placeholder="Senha">
+
+            <button id="btn-cadastrar">Cadastrar</button>
+
+            <p>
+                Já tem conta?
+                <a href="#" id="link-login">Fazer login</a>
+            </p>
+        </div>
+
+    </section>
+</main>
+
+<script>
+/* =========================
+   SEÇÃO DE TROCA LOGIN / CADASTRO
+   ========================= */
+
+const loginSection = document.getElementById("login-section");
+const cadastroSection = document.getElementById("cadastro-section");
+
+const linkCadastro = document.getElementById("link-cadastro");
+const linkLogin = document.getElementById("link-login");
+
+function mostrarCadastro() {
+    loginSection.style.display = "none";
+    cadastroSection.style.display = "flex";
+}
+
+function mostrarLogin() {
+    cadastroSection.style.display = "none";
+    loginSection.style.display = "flex";
+}
+
+linkCadastro.addEventListener("click", (event) => {
+    event.preventDefault();
+    mostrarCadastro();
+});
+
+linkLogin.addEventListener("click", (event) => {
+    event.preventDefault();
+    mostrarLogin();
+});
+
+/* =========================
+   CAMPOS E BOTÕES
+   ========================= */
+
+const inputCadastroNome = document.getElementById("cadastro-nome");
+const inputCadastroEmail = document.getElementById("cadastro-email");
+const inputCadastroSenha = document.getElementById("cadastro-senha");
+
+const btnCadastrar = document.getElementById("btn-cadastrar");
+
+const inputLoginEmail = document.getElementById("login-email");
+const inputLoginSenha = document.getElementById("login-senha");
+
+const btnLogin = document.getElementById("btn-login");
+
+/* =========================
+   CADASTRAR USUÁRIO
+   ========================= */
+
+function salvarCadastro() {
+    const nome = inputCadastroNome.value.trim();
+    const email = inputCadastroEmail.value.trim();
+    const senha = inputCadastroSenha.value.trim();
+
+    if (nome === "" || email === "" || senha === "") {
+        alert("Por favor, preencha todos os campos do cadastro.");
+        return;
+    }
+
+    const novoUsuario = {
+        nome: nome,
+        email: email,
+        senha: senha
+    };
+
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    const emailExistente = usuarios.some(u => u.email === email);
+
+    if (emailExistente) {
+        alert("Este e-mail já está cadastrado. Tente fazer login.");
+        return;
+    }
+
+    usuarios.push(novoUsuario);
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+    alert("Cadastro realizado com sucesso! Agora você pode fazer o login.");
+
+    mostrarLogin();
+
+    inputCadastroNome.value = "";
+    inputCadastroEmail.value = "";
+    inputCadastroSenha.value = "";
+}
+
+/* =========================
+   FAZER LOGIN
+   ========================= */
+
+function fazerLogin() {
+    const emailDigitado = inputLoginEmail.value.trim();
+    const senhaDigitada = inputLoginSenha.value.trim();
+
+    if (emailDigitado === "" || senhaDigitada === "") {
+        alert("Por favor, preencha o email e a senha.");
+        return;
+    }
+
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    const usuarioEncontrado = usuarios.find(usuario =>
+        usuario.email === emailDigitado &&
+        usuario.senha === senhaDigitada
+    );
+
+    if (usuarioEncontrado) {
+
+        alert(`Login realizado com sucesso! Bem-vindo(a), ${usuarioEncontrado.nome}.`);
+
+        // Grava o usuário logado
+        localStorage.setItem("usuarioLogado", JSON.stringify(usuarioEncontrado));
+
+        // redireciona
+        window.location.href = "texto.html";
+        return;
+
+    } else {
+        alert("Credenciais inválidas. Verifique seu e-mail e senha.");
+    }
+}
+
+/* =========================
+   EVENTOS
+   ========================= */
+
+btnCadastrar.addEventListener("click", salvarCadastro);
+btnLogin.addEventListener("click", fazerLogin);
+
+</script>
+
+</body>
+</html>

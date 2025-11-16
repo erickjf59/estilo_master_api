@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "nome": "Camiseta Básica",
+    "preco": 49.90,
+    "img": "img/camisa-basica.webp",
+    "avaliacoes": [5, 4, 5, 4],
+    "reviews": 120,
+    "vendidos": 220,
+    "novo": false,
+    "promocao": 10,
+    "estoque": 12
+  },
+  {
+    "id": "2",
+    "nome": "Calça Jeans Slim",
+    "preco": 129.90,
+    "img": "img/calçaaa.webp",
+    "avaliacoes": [5, 5, 4],
+    "reviews": 89,
+    "vendidos": 150,
+    "novo": false,
+    "promocao": 0,
+    "estoque": 8
+  },
+  {
+    "id": "3",
+    "nome": "Moletom Estampado",
+    "preco": 159.90,
+    "img": "img/moleton.webp",
+    "avaliacoes": [5, 5, 5, 4, 5],
+    "reviews": 210,
+    "vendidos": 420,
+    "novo": true,
+    "promocao": 15,
+    "estoque": 5
+  },
+  {
+    "id": "4",
+    "nome": "Camiseta do Corinthians",
+    "preco": 149.90,
+    "img": "img/co.webp",
+    "avaliacoes": [4, 5, 4],
+    "reviews": 150,
+    "vendidos": 95,
+    "novo": false,
+    "promocao": 0,
+    "estoque": 0
+  },
+  {
+    "id": "5",
+    "nome": "Corta-vento Nike",
+    "preco": 179.90,
+    "img": "img/corta.jpg",
+    "avaliacoes": [5, 4, 5, 5],
+    "reviews": 300,
+    "vendidos": 320,
+    "novo": false,
+    "promocao": 20,
+    "estoque": 4
+  },
+  {
+    "id": "6",
+    "nome": "Bermuda",
+    "preco": 159.90,
+    "img": "img/ber.webp",
+    "avaliacoes": [4, 4, 4],
+    "reviews": 55,
+    "vendidos": 40,
+    "novo": false,
+    "promocao": 0,
+    "estoque": 10
+  }
+]
